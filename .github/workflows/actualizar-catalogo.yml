@@ -1,0 +1,55 @@
+# Actualiza data/catalogo.json (personajes, armas y sets) una vez por semana
+# con los datos públicos de dvaJi/genshin-data y EnkaNetwork/API-docs.
+# Si no hay cambios, no hace nada. También se puede lanzar a mano desde la pestaña «Actions».
+name: Actualizar catálogo
+
+on:
+  schedule:
+    - cron: '17 6 * * 1' # lunes a las 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: actualizar-catalogo
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Descargar datos y regenerar el catálogo
+        run: node tools/actualizar-datos.mjs
+
+      - name: Comprobar el catálogo con las pruebas
+        run: node --test tests/
+
+      - name: Guardar los cambios si los hay
+        id: commit
+        run: |
+          if git diff --quiet -- data/catalogo.json; then
+            echo "Sin cambios en el catálogo."
+            echo "cambios=no" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898569+github-actions[bot]@users.noreply.github.com"
+          git add data/catalogo.json
+          git commit -m "Actualizar catálogo de personajes, armas y sets"
+          git push
+          echo "cambios=si" >> "$GITHUB_OUTPUT"
+
+      - name: Republicar GitHub Pages
+        if: steps.commit.outputs.cambios == 'si'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"

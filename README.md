@@ -44,7 +44,9 @@ Los datos se guardan en IndexedDB del navegador que uses. Exporta una copia JSON
 npm run datos
 ```
 
-El script solo descarga JSON públicos; no ejecuta código de terceros. Cuando salga una versión nueva del juego, basta con volver a lanzarlo.
+El script solo descarga JSON públicos; no ejecuta código de terceros, y solo modifica el archivo si los datos han cambiado.
+
+Además, una tarea de GitHub Actions ([`actualizar-catalogo.yml`](.github/workflows/actualizar-catalogo.yml)) lo ejecuta cada lunes. Si hay personajes, armas o sets nuevos, guarda el catálogo en el repositorio y la página se republica sola. También se puede lanzar a mano desde la pestaña *Actions*.
 
 ## Privacidad
 

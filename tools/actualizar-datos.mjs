@@ -2,7 +2,7 @@
 //  - Nombres en español, elementos, armas y sets: dvaJi/genshin-data (MIT) https://github.com/dvaJi/genshin-data
 //  - Nombre del icono de cada personaje: EnkaNetwork/API-docs https://github.com/EnkaNetwork/API-docs
 // Uso: node tools/actualizar-datos.mjs
-import { writeFile, mkdir } from 'node:fs/promises';
+import { writeFile, readFile, mkdir } from 'node:fs/promises';
 
 const REPO = 'dvaJi/genshin-data';
 const RAMA = 'master';
@@ -76,8 +76,11 @@ async function artefactos() {
 
 const enka = await json(ENKA);
 const [p, w, a] = [await personajes(enka), await armas(), await artefactos()];
-const catalogo = {
-  generado: new Date().toISOString().slice(0, 10),
+if (p.length < 100 || w.length < 100 || a.length < 30) {
+  // Protección: si una fuente falla o cambia de formato, no se sustituye el catálogo bueno
+  throw new Error(`Datos incompletos (${p.length} personajes, ${w.length} armas, ${a.length} sets); no se actualiza.`);
+}
+const contenido = {
   fuentes: {
     datos: 'https://github.com/dvaJi/genshin-data (MIT)',
     iconos: 'https://github.com/EnkaNetwork/API-docs',
@@ -86,8 +89,20 @@ const catalogo = {
   armas: w,
   artefactos: a,
 };
+const destino = new URL('../data/catalogo.json', import.meta.url);
+let anterior = null;
+try { anterior = JSON.parse(await readFile(destino, 'utf8')); } catch { /* primera vez */ }
+if (anterior) {
+  const { generado: _, ...resto } = anterior;
+  if (JSON.stringify(resto) === JSON.stringify(contenido)) {
+    console.log(`Sin cambios: ${p.length} personajes, ${w.length} armas, ${a.length} sets.`);
+    process.exit(0);
+  }
+}
+const nuevosPj = anterior ? p.filter((x) => !anterior.personajes.some((y) => y.id === x.id)).map((x) => x.nombre) : [];
 await mkdir(new URL('../data/', import.meta.url), { recursive: true });
-await writeFile(new URL('../data/catalogo.json', import.meta.url), JSON.stringify(catalogo));
-console.log(`Catálogo: ${p.length} personajes, ${w.length} armas, ${a.length} sets.`);
+await writeFile(destino, JSON.stringify({ generado: new Date().toISOString().slice(0, 10), ...contenido }));
+console.log(`Catálogo actualizado: ${p.length} personajes, ${w.length} armas, ${a.length} sets.`);
+if (nuevosPj.length) console.log('Personajes nuevos:', nuevosPj.join(', '));
 const sinIcono = p.filter((x) => !x.icono).map((x) => x.nombre);
 if (sinIcono.length) console.log('Sin icono:', sinIcono.join(', '));
