@@ -77,7 +77,7 @@ export function tarjetaEquipo({ e, r, nombre }, i = 0) {
       <button type="button" class="btn-fav ${e.favorito ? 'activo' : ''}" data-fav="${e.id}" aria-pressed="${e.favorito}" aria-label="${e.favorito ? 'Quitar de favoritos' : 'Marcar como favorito'}">${icono('estrella')}</button>
     </header>
     <div class="tarjeta-equipo">
-      ${e.miembros.map((m) => retrato(m.personaje, { tam: 'l', insignias: insigniasMiembro(m) }))}
+      ${e.miembros.map((m) => retrato(m.personaje, { tam: 'l', miembro: m }))}
     </div>
     <div class="tarjeta-cifras">
       <div class="cifra-principal">

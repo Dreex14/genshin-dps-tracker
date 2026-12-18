@@ -13,7 +13,7 @@ export function nuevoId(prefijo) {
 }
 
 export function miembroVacio() {
-  return { personaje: null, constelacion: null, arma: '', refinamiento: null, artefactos: '', notas: '' };
+  return { personaje: null, nivel: null, constelacion: null, arma: '', refinamiento: null, artefactos: '', notas: '' };
 }
 
 export function nuevoEquipo(datos = {}) {
@@ -124,6 +124,7 @@ export function diferencias(antes, despues, nombrePersonaje, extra = {}) {
     const ma = antes.miembros.find((m) => m.personaje && m.personaje === md.personaje);
     if (!ma) continue;
     const n = nombrePersonaje(md.personaje);
+    if ((ma.nivel ?? null) !== (md.nivel ?? null)) cambios.push({ tipo: 'equipo', texto: `${n}: ${fmtN(ma.nivel)} → ${fmtN(md.nivel)}` });
     if ((ma.constelacion ?? null) !== (md.constelacion ?? null)) cambios.push({ tipo: 'equipo', texto: `${n}: ${fmtC(ma.constelacion)} → ${fmtC(md.constelacion)}` });
     if ((ma.arma || '') !== (md.arma || '')) cambios.push({ tipo: 'equipo', texto: `${n}: arma ${ma.arma || 'sin indicar'} → ${md.arma || 'sin indicar'}` });
     if ((ma.refinamiento ?? null) !== (md.refinamiento ?? null)) cambios.push({ tipo: 'equipo', texto: `${n}: ${fmtR(ma.refinamiento)} → ${fmtR(md.refinamiento)}` });
@@ -135,6 +136,7 @@ export function diferencias(antes, despues, nombrePersonaje, extra = {}) {
   return cambios;
 }
 
+const fmtN = (n) => (esNumero(n) ? `Nv. ${n}` : 'Nv. ?');
 const fmtC = (c) => (esNumero(c) ? `C${c}` : 'C?');
 const fmtR = (r) => (esNumero(r) ? `R${r}` : 'R?');
 

@@ -79,7 +79,8 @@ export function icono(nombre, clase = '') {
 export const nombreElemento = (el) => NOMBRE_ELEMENTO[el] || 'Sin elemento';
 
 // ---------- Retratos ----------
-export function retrato(id, { tam = 'm', insignias = null, clase = '' } = {}) {
+export function retrato(id, { tam = 'm', miembro = null, clase = '' } = {}) {
+  const insignias = miembro ? insigniasMiembro(miembro) : null;
   const p = personaje(id);
   const el = p?.elemento || 'ninguno';
   const url = urlRetrato(id);
@@ -89,6 +90,7 @@ export function retrato(id, { tam = 'm', insignias = null, clase = '' } = {}) {
     ${url ? html`<img class="retrato-img" src="${url}" alt="" loading="lazy" decoding="async" crossorigin="anonymous" referrerpolicy="no-referrer">` : ''}
     <span class="retrato-ini">${ini}</span>
     ${p ? html`<span class="retrato-el">${iconoElemento(p.elemento)}</span>` : ''}
+    ${miembro && esNumero(miembro.nivel) ? html`<span class="retrato-nivel" title="Nivel ${miembro.nivel}"><small>Nv.</small>${miembro.nivel}</span>` : ''}
     ${insignias ? html`<span class="retrato-insignias">${insignias}</span>` : ''}
   </span>`;
 }

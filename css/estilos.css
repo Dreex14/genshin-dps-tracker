@@ -218,6 +218,7 @@ input:not([type]), input[type='text'], input[type='search'], input[type='date'],
   padding: 10px 12px; color: var(--texto); outline: none; transition: border-color .2s, box-shadow .2s;
 }
 .campo-busqueda input { border: 0; background: none; padding: 0; }
+input.invalido { border-color: var(--mal) !important; }
 input::placeholder, textarea::placeholder { color: var(--texto-3); }
 input:focus, textarea:focus { border-color: color-mix(in srgb, var(--acento) 60%, transparent); box-shadow: 0 0 0 4px rgb(217 181 108 / 0.1); }
 .campo-busqueda input:focus { box-shadow: none; }
@@ -300,6 +301,15 @@ button.etq:hover { color: var(--texto); border-color: var(--borde-2); }
   background: #0d111a; border: 1px solid var(--borde-2); color: var(--texto); font-variant-numeric: tabular-nums;
 }
 .retrato-insignias .ins-c { color: var(--acento-2); border-color: rgb(217 181 108 / 0.4); }
+.retrato-nivel {
+  position: absolute; top: -4px; right: -4px; display: inline-flex; align-items: baseline; gap: 1px;
+  font: 700 .66rem/1 var(--sans); padding: 3px 5px; border-radius: 6px; letter-spacing: .02em;
+  background: #0d111a; border: 1px solid var(--borde-2); color: var(--texto); font-variant-numeric: tabular-nums;
+}
+.retrato-nivel small { font-size: .56rem; color: var(--texto-3); font-weight: 600; }
+.retrato-xl .retrato-nivel { font-size: .74rem; padding: 4px 6px; }
+.retrato-m .retrato-nivel small { display: none; }
+.retrato-s .retrato-nivel { display: none; }
 .retrato-s { --t: 30px; } .retrato-s .retrato-el { display: none; }
 .retrato-m { --t: 44px; }
 .retrato-l { --t: 64px; }

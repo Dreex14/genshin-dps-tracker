@@ -104,6 +104,7 @@ export function editarEquipo(equipoOriginal = null, { duplicar = false } = {}) {
         </fieldset>
         <label class="campo"><span>Notas del equipo <em>opcional</em></span><textarea name="notas" rows="2" maxlength="2000">${eq.notas}</textarea></label>
         ${opcionesLista('lista-sets', artefactos().map((a) => a.nombre))}
+        ${opcionesLista('lista-niveles', [20, 40, 50, 60, 70, 80, 90, 95, 100])}
         <div class="acciones-dialogo">
           <button type="button" class="btn btn-sec" data-cerrar>Cancelar</button>
           <button type="submit" class="btn btn-pri">${icono('check')} Guardar equipo</button>
@@ -136,13 +137,14 @@ export function editarEquipo(equipoOriginal = null, { duplicar = false } = {}) {
             const armasTipo = armasDeTipo(p?.arma).map((a) => a.nombre);
             return html`<div class="slot" data-i="${i}" style="--el:var(--${p?.elemento || 'neutro'})">
               <div class="slot-cab">
-                <button type="button" class="slot-retrato" data-elegir="${i}" title="Cambiar personaje">${retrato(m.personaje, { tam: 'l', insignias: insigniasMiembro(m) })}</button>
+                <button type="button" class="slot-retrato" data-elegir="${i}" title="Cambiar personaje">${retrato(m.personaje, { tam: 'l', miembro: m })}</button>
                 <div class="slot-titulo">
                   <strong>${nombrePersonaje(m.personaje)}</strong>
                   <span class="slot-el">${iconoElemento(p?.elemento)} ${nombreElemento(p?.elemento)}</span>
                 </div>
                 <button type="button" class="btn-icono slot-quitar" data-quitar="${i}" aria-label="Quitar a ${nombrePersonaje(m.personaje)}">${icono('cerrar')}</button>
               </div>
+              <label class="slot-campo"><span>Nivel <em>opcional</em></span><input data-campo="nivel" type="text" inputmode="numeric" list="lista-niveles" maxlength="3" value="${m.nivel ?? ''}" placeholder="p. ej. 90" autocomplete="off"></label>
               <div class="slot-campo"><span>Constelación</span>${chipsNumero('Constelación', 0, 6, m.constelacion, 'C')}</div>
               <label class="slot-campo"><span>Arma <em>opcional</em></span><input data-campo="arma" list="lista-armas-${i}" maxlength="120" value="${m.arma}" placeholder="Buscar arma…" autocomplete="off"></label>
               ${opcionesLista(`lista-armas-${i}`, armasTipo)}
@@ -179,13 +181,20 @@ export function editarEquipo(equipoOriginal = null, { duplicar = false } = {}) {
             const grupo = chip.closest('.chips-num');
             $$('.chip-num', grupo).forEach((b) => { const a = b === chip; b.classList.toggle('activo', a); b.setAttribute('aria-checked', a); });
             const r = chip.closest('.slot').querySelector('.slot-retrato');
-            pintar(r, retrato(miembros[i].personaje, { tam: 'l', insignias: insigniasMiembro(miembros[i]) }));
+            pintar(r, retrato(miembros[i].personaje, { tam: 'l', miembro: miembros[i] }));
           }
         });
         slots.addEventListener('input', (e) => {
           const c = e.target.dataset.campo;
           if (!c) return;
           const i = Number(e.target.closest('.slot').dataset.i);
+          if (c === 'nivel') {
+            const n = Number(e.target.value.trim());
+            miembros[i].nivel = Number.isInteger(n) && n >= 1 && n <= 100 ? n : null;
+            e.target.classList.toggle('invalido', e.target.value.trim() !== '' && miembros[i].nivel === null);
+            pintar(e.target.closest('.slot').querySelector('.slot-retrato'), retrato(miembros[i].personaje, { tam: 'l', miembro: miembros[i] }));
+            return;
+          }
           miembros[i][c] = e.target.value;
         });
 

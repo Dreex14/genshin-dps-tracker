@@ -24,6 +24,8 @@ const listaTextos = (v, max = 30) => (Array.isArray(v) ? [...new Set(v.filter((x
 
 function limpiarMiembro(m, errores, donde) {
   if (!m || typeof m !== 'object') { errores.push(`${donde}: miembro no válido`); return null; }
+  const nv = num(m.nivel, { min: 1, max: 100, entero: true });
+  if (nv === undefined) errores.push(`${donde}: nivel fuera de rango`);
   const c = num(m.constelacion, { min: 0, max: 6, entero: true });
   const r = num(m.refinamiento, { min: 1, max: 5, entero: true });
   if (c === undefined) errores.push(`${donde}: constelación fuera de rango`);
@@ -31,6 +33,7 @@ function limpiarMiembro(m, errores, donde) {
   return {
     ...miembroVacio(),
     personaje: id(m.personaje),
+    nivel: nv ?? null,
     constelacion: c ?? null,
     arma: str(m.arma),
     refinamiento: r ?? null,
@@ -142,7 +145,7 @@ export function crearCSV({ equipos, pruebas }, nombrePersonaje) {
     const miembros = s.miembros.map((m) => {
       if (!m.personaje) return '';
       let t = etiquetaMiembro(m, nombrePersonaje(m.personaje));
-      const extra = [m.arma, m.artefactos].filter(Boolean).join(', ');
+      const extra = [m.nivel ? `Nv. ${m.nivel}` : '', m.arma, m.artefactos].filter(Boolean).join(', ');
       return extra ? `${t} (${extra})` : t;
     });
     while (miembros.length < 4) miembros.push('');

@@ -21,7 +21,7 @@ function fichaMiembro(m) {
   const p = personaje(m.personaje);
   return html`<div class="miembro" style="--el:var(--${p?.elemento || 'neutro'})">
     <div class="miembro-cab">
-      ${retrato(m.personaje, { tam: 'xl', insignias: insigniasMiembro(m) })}
+      ${retrato(m.personaje, { tam: 'xl', miembro: m })}
       <div class="miembro-nombre">
         <strong>${nombrePersonaje(m.personaje)}</strong>
         <span class="miembro-el">${iconoElemento(p?.elemento)} ${nombreElemento(p?.elemento)}</span>
@@ -29,6 +29,7 @@ function fichaMiembro(m) {
     </div>
     <div class="miembro-info">
       <dl>
+        <div><dt>Nivel</dt><dd>${esNumero(m.nivel) ? m.nivel : 'Sin indicar'}</dd></div>
         <div><dt>Constelación</dt><dd>${esNumero(m.constelacion) ? `C${m.constelacion}` : 'Sin indicar'}</dd></div>
         <div><dt>Arma</dt><dd>${m.arma || (esNumero(m.refinamiento) ? 'Sin indicar' : '—')}${esNumero(m.refinamiento) ? ` · R${m.refinamiento}` : ''}</dd></div>
         ${m.artefactos ? html`<div><dt>Artefactos</dt><dd>${m.artefactos}</dd></div>` : ''}
@@ -149,7 +150,7 @@ export function vistaEquipo(raiz, id) {
             ${p.rotacion && !cambios.some((c) => c.tipo === 'rotacion') ? html`<p class="registro-rotacion"><b>Rotación:</b> ${p.rotacion}</p>` : ''}
             ${cambios.length ? html`<ul class="cambios">${cambios.map((c) => html`<li class="cambio-${c.tipo}">${c.texto}</li>`)}</ul>` : ''}
             ${distinta ? html`<details class="config-usada"><summary>Configuración usada en esta prueba</summary>
-              <div class="config-miembros">${p.instantanea.miembros.map((m) => html`<span class="config-m">${retrato(m.personaje, { tam: 's' })} ${nombrePersonaje(m.personaje)}${esNumero(m.constelacion) ? ` C${m.constelacion}` : ''}${m.arma ? ` · ${m.arma}` : ''}${esNumero(m.refinamiento) ? ` R${m.refinamiento}` : ''}${m.artefactos ? ` · ${m.artefactos}` : ''}</span>`)}</div>
+              <div class="config-miembros">${p.instantanea.miembros.map((m) => html`<span class="config-m">${retrato(m.personaje, { tam: 's' })} ${nombrePersonaje(m.personaje)}${esNumero(m.nivel) ? ` Nv. ${m.nivel}` : ''}${esNumero(m.constelacion) ? ` C${m.constelacion}` : ''}${m.arma ? ` · ${m.arma}` : ''}${esNumero(m.refinamiento) ? ` R${m.refinamiento}` : ''}${m.artefactos ? ` · ${m.artefactos}` : ''}</span>`)}</div>
             </details>` : ''}
           </div>
         </li>`;

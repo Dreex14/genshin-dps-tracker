@@ -146,3 +146,21 @@ test('etiqueta de miembro al estilo del Excel', () => {
   assert.equal(etiquetaMiembro({ constelacion: null, refinamiento: 1 }, 'Colombina'), 'Colombina R1');
   assert.equal(etiquetaMiembro({ constelacion: null, refinamiento: null }, 'Flins'), 'Flins');
 });
+
+test('el nivel del personaje se valida, se exporta y se detecta como cambio', () => {
+  const datos = structuredClone(datosDeEjemplo());
+  datos.equipos[0].miembros[0].nivel = 90;
+  const ok = validarCopia(JSON.stringify(crearCopia(datos)));
+  assert.equal(ok.ok, true);
+  assert.equal(ok.equipos[0].miembros[0].nivel, 90);
+  assert.equal(ok.equipos[0].miembros[1].nivel, null);
+  const mala = structuredClone(crearCopia(datos));
+  mala.equipos[0].miembros[0].nivel = 150;
+  assert.equal(validarCopia(mala).ok, false);
+  datos.pruebas[0].instantanea.miembros[0].nivel = 90;
+  const csv = crearCSV(datos, (id) => id);
+  assert.ok(csv.includes('Nv. 90'));
+  const antes = { miembros: [{ personaje: 'sandrone', nivel: 50 }] };
+  const despues = { miembros: [{ personaje: 'sandrone', nivel: 90 }] };
+  assert.ok(diferencias(antes, despues, (id) => id).some((c) => c.texto === 'sandrone: Nv. 50 → Nv. 90'));
+});

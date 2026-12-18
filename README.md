@@ -10,7 +10,7 @@ Cada persona que la abre tiene sus propios datos, guardados solo en su navegador
 
 ## Qué hace
 
-- **Equipos de hasta cuatro personajes** elegidos con un selector visual con buscador (sin importar acentos ni el idioma: «citlali», «sucrose» o «childe» también funcionan). Para cada personaje: constelación C0–C6, arma, refinamiento R1–R5, set de artefactos y notas, todo opcional.
+- **Equipos de hasta cuatro personajes** elegidos con un selector visual con buscador (sin importar acentos ni el idioma: «citlali», «sucrose» o «childe» también funcionan). Para cada personaje: nivel, constelación C0–C6, arma, refinamiento R1–R5, set de artefactos y notas, todo opcional. El nivel se ve en el retrato y el historial anota cuándo cambia (por ejemplo, de Nv. 50 a Nv. 90).
 - **Elemento principal del equipo** asignable a mano y **etiquetas** de reacciones o tipo de composición.
 - **Registro rápido de pruebas**: elegir equipo, escribir DPS y daño total, una nota y guardar. Duración, dummy, fecha, condiciones especiales y rotación están en «Más datos», cerrados por defecto.
 - **Cifras como en el juego**: `131k`, `211K`, `12.685.741`, `12,685,741`, `7,86m`… Si escribes daño total y duración, el DPS se calcula solo.

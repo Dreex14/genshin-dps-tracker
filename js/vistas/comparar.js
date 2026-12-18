@@ -115,7 +115,7 @@ export function vistaComparar(raiz) {
             </div>
             <button type="button" class="btn-icono" data-quitar="${x.p.id}" aria-label="Quitar del comparador">${icono('cerrar')}</button>
           </header>
-          <div class="comp-equipo">${x.foto.miembros.map((m) => html`<span class="comp-m ${resaltar(m.personaje) ? 'distinto' : ''}">${retrato(m.personaje, { tam: 'm', insignias: insigniasMiembro(m) })}</span>`)}</div>
+          <div class="comp-equipo">${x.foto.miembros.map((m) => html`<span class="comp-m ${resaltar(m.personaje) ? 'distinto' : ''}">${retrato(m.personaje, { tam: 'm', miembro: m })}</span>`)}</div>
           ${x.e ? html`<label class="comp-cambiar"><span class="sr">Prueba</span><select data-cambiar="${x.p.id}">
             ${[...resumen(A.pruebasDe(x.e.id)).lista].reverse().map((p) => html`<option value="${p.id}" ${p.id === x.p.id ? crudo('selected') : ''}>${fechaLarga(p.fecha)} · ${p.dps ? cifraCorta(p.dps) : '—'} DPS</option>`)}
           </select></label>` : ''}
@@ -125,7 +125,7 @@ export function vistaComparar(raiz) {
             <div class="comp-fila"><dt>Duración</dt><dd>${x.p.duracion ? segundos(x.p.duracion) : x.p.dps && x.p.dano ? html`<span class="estimado">≈ ${segundos(Math.round(x.p.dano / x.p.dps))}</span>` : 'Sin indicar'}</dd></div>
             <div class="comp-fila"><dt>Dummy</dt><dd>${x.p.dummy || 'Sin indicar'}</dd></div>
             <div class="comp-fila"><dt>Condiciones</dt><dd>${x.p.condiciones.length || x.p.condicionesTexto ? [...x.p.condiciones, x.p.condicionesTexto].filter(Boolean).join(', ') : 'Ninguna indicada'}</dd></div>
-            <div class="comp-fila"><dt>Composición</dt><dd class="comp-lista">${x.foto.miembros.map((m) => html`<span class="${resaltar(m.personaje) ? 'distinto' : ''}">${nombrePersonaje(m.personaje)}${esNumero(m.constelacion) ? ` C${m.constelacion}` : ''}${m.arma ? ` · ${m.arma}` : ''}${esNumero(m.refinamiento) ? ` R${m.refinamiento}` : ''}</span>`)}</dd></div>
+            <div class="comp-fila"><dt>Composición</dt><dd class="comp-lista">${x.foto.miembros.map((m) => html`<span class="${resaltar(m.personaje) ? 'distinto' : ''}">${nombrePersonaje(m.personaje)}${esNumero(m.nivel) ? ` Nv. ${m.nivel}` : ''}${esNumero(m.constelacion) ? ` C${m.constelacion}` : ''}${m.arma ? ` · ${m.arma}` : ''}${esNumero(m.refinamiento) ? ` R${m.refinamiento}` : ''}</span>`)}</dd></div>
             ${x.p.notas ? html`<div class="comp-fila"><dt>Notas</dt><dd>${x.p.notas}</dd></div>` : ''}
           </dl>
           ${esRef ? html`<span class="ref-marca">Referencia</span>` : html`<button type="button" class="btn btn-texto" data-ref="${x.p.id}">Usar como referencia</button>`}
