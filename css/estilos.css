@@ -295,8 +295,8 @@ button.etq:hover { color: var(--texto); border-color: var(--borde-2); }
   background: var(--fondo); color: var(--c-el); box-shadow: 0 0 0 1.5px var(--fondo);
 }
 .retrato-el .ico-el { width: 78%; height: 78%; }
-.retrato-insignias { position: absolute; right: -4px; bottom: -4px; display: flex; gap: 5px; }
-.retrato-m .retrato-insignias { gap: 3px; }
+.retrato-insignias { position: absolute; left: -4px; right: -4px; bottom: -4px; display: flex; justify-content: space-between; pointer-events: none; }
+.retrato-insignias .ins-r { margin-left: auto; }
 .retrato-insignias b {
   font: 700 .66rem/1 var(--sans); padding: 3px 5px; border-radius: 6px; letter-spacing: .02em;
   background: #0d111a; border: 1px solid var(--borde-2); color: var(--texto); font-variant-numeric: tabular-nums;
