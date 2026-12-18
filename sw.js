@@ -1,7 +1,7 @@
 // Service worker: la aplicación funciona sin conexión.
 // - Archivos propios: primero la red (para recibir actualizaciones) y, si falla, la caché.
 // - Retratos de Enka.Network: primero la caché; se guardan al verlos por primera vez.
-const VERSION = 'v5';
+const VERSION = 'v6';
 const CACHE_APP = `app-${VERSION}`;
 const CACHE_RETRATOS = 'retratos-v2';
 const ARCHIVOS = [

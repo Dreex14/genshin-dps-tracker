@@ -54,6 +54,8 @@ test('el ejemplo inicial es el equipo de Sandrone, sin notas ni datos presupuest
   assert.equal(equipos.length, 1);
   assert.equal(pruebas.length, 1);
   assert.deepEqual(equipos[0].miembros.map((m) => [m.personaje, m.constelacion, m.refinamiento]), [['sandrone', null, 1], ['yae_miko', 2, null], ['odette', null, null], ['escoffier', null, null]]);
+  assert.ok(equipos[0].miembros.every((m) => m.nivel === 90));
+  assert.ok(pruebas[0].instantanea.miembros.every((m) => m.nivel === 90));
   assert.deepEqual([pruebas[0].dps, pruebas[0].dano, pruebas[0].duracion, pruebas[0].fecha, pruebas[0].dummy, pruebas[0].notas], [196000, 11782434, null, null, '', '']);
   assert.equal(equipos[0].notas, '');
 });
@@ -153,7 +155,7 @@ test('el nivel del personaje se valida, se exporta y se detecta como cambio', ()
   const ok = validarCopia(JSON.stringify(crearCopia(datos)));
   assert.equal(ok.ok, true);
   assert.equal(ok.equipos[0].miembros[0].nivel, 90);
-  assert.equal(ok.equipos[0].miembros[1].nivel, null);
+  assert.equal(ok.equipos[0].miembros[1].nivel, 90);
   const mala = structuredClone(crearCopia(datos));
   mala.equipos[0].miembros[0].nivel = 150;
   assert.equal(validarCopia(mala).ok, false);

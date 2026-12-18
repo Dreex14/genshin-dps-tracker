@@ -1,8 +1,8 @@
 // Equipo de ejemplo que se carga la primera vez (y desde «Datos» → «Añadir ejemplo»).
-// Solo se rellena lo conocido; constelaciones, armas, fechas y duraciones sin indicar se quedan vacías.
+// Todos al nivel 90; constelaciones, armas, fechas y duraciones sin indicar se quedan vacías.
 import { nuevoEquipo, nuevaPrueba, miembroVacio, instantanea } from './modelo.js';
 
-const m = (personaje, constelacion = null, refinamiento = null) => ({ ...miembroVacio(), personaje, constelacion, refinamiento });
+const m = (personaje, constelacion = null, refinamiento = null) => ({ ...miembroVacio(), personaje, nivel: 90, constelacion, refinamiento });
 
 export function datosDeEjemplo() {
   const marca = new Date().toISOString();
