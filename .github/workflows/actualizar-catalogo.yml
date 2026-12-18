@@ -31,7 +31,7 @@ jobs:
         run: node tools/actualizar-datos.mjs
 
       - name: Comprobar el catálogo con las pruebas
-        run: node --test tests/
+        run: node --test "tests/*.test.mjs"
 
       - name: Guardar los cambios si los hay
         id: commit
