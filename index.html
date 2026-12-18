@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https://enka.network data: blob:; connect-src 'self' https://enka.network; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Registro personal de pruebas de daño de Genshin Impact: equipos, historial y comparador. Funciona en local y sin conexión.">
+  <meta name="theme-color" content="#0b0e16">
+  <meta name="color-scheme" content="dark">
+  <title>Genshin DPS Tracker</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="img/icono.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/icono-192.png">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+  <header class="barra-superior">
+    <a class="marca" href="#/" aria-label="Genshin DPS Tracker, inicio">
+      <img src="img/icono.svg" alt="" width="34" height="34">
+      <span class="marca-texto"><b>DPS Tracker</b><small>Genshin Impact</small></span>
+    </a>
+    <nav id="nav" class="nav" aria-label="Secciones"></nav>
+    <button type="button" class="btn btn-pri btn-nueva" data-nueva-prueba title="Nueva prueba (N)">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      <span>Nueva prueba</span>
+    </button>
+  </header>
+
+  <main id="principal" tabindex="-1">
+    <div class="cargando" aria-live="polite"><span></span>Cargando…</div>
+  </main>
+
+  <button type="button" class="fab" data-nueva-prueba aria-label="Nueva prueba">
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+  </button>
+
+  <div id="avisos" class="avisos" aria-live="polite"></div>
+  <noscript><p class="sin-js">Esta aplicación necesita JavaScript.</p></noscript>
+</body>
+</html>

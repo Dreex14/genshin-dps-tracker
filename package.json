@@ -1,0 +1,13 @@
+{
+  "name": "genshin-dps-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Registro personal de pruebas de daño de Genshin Impact. Funciona en local y sin conexión.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "start": "node tools/servidor.mjs",
+    "test": "node --test tests/",
+    "datos": "node tools/actualizar-datos.mjs"
+  }
+}
